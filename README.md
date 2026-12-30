@@ -24,7 +24,7 @@ The app stores notes, lesson completion and review scheduling in that browser's 
 
 ## Curriculum
 
-The programme covers logic and reasoning; epistemology and evidence; cognitive bias and heuristics; metacognition and learning; artificial intelligence and model weights; systems and engineering; mathematics, physics and visual form; the bookshelf; and applied labs in Mudaala and Warrantline. The requested central concepts—including idempotency (the likely intended word behind “idiopetemcy”) and the Bene Gesserit’s political influence in *Dune*—are in the thinking-tools source.
+The programme covers logic and reasoning; epistemology and evidence; cognitive bias and heuristics; metacognition and learning; artificial intelligence and model weights; systems and engineering; mathematics, physics and visual form; the bookshelf; and applied labs in Mudaala and Warrantline. The bookshelf includes focused study guides for *Thinking in Systems*, *Designing Data-Intensive Applications*, *Reinforcement Learning: An Introduction*, *The Mom Test*, *High Output Management* and *Zero to One*. The requested central concepts—including idempotency (the likely intended word behind “idiopetemcy”) and the Bene Gesserit’s political influence in *Dune*—are in the thinking-tools source.
 
 Read [the curriculum map](docs/CURRICULUM.md), [assessment standards](docs/ASSESSMENT.md), and [offline operations](docs/OFFLINE-OPERATIONS.md).
 
