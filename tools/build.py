@@ -110,7 +110,7 @@ def S(**k):
     d = dict(fontName=BODY, fontSize=11, leading=14, spaceAfter=5); d.update(k)
     return ParagraphStyle('s%d' % id(k), **d)
 body, li = S(), S(leftIndent=14, spaceAfter=2.5)
-ACC = colors.HexColor('#1f6f5c')
+ACC = colors.HexColor('#254f87')
 
 def P(t, st=body, **k):
     t = t.replace('<sup>', '<super>').replace('</sup>', '</super>').replace('<a href=', '<a color="#2c4f8f" href=')
