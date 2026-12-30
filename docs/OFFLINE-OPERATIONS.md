@@ -21,7 +21,7 @@ The canonical source is in `courses/`, `source/` and `tools/`. Run `python3 tool
 
 ## Windows application packaging
 
-The current release is an offline browser app, not a native Windows executable. A trustworthy native release requires a packaging toolchain, pinned dependencies, reproducible build, application icon and metadata, Windows testing, code signing if available, and a release checksum. Do not distribute an untested installer or claim it is offline until tested on a disconnected machine.
+The repository includes an Electron shell with Node integration disabled, context isolation and sandboxing enabled. GitHub Actions builds a Windows x64 NSIS installer and uploads it as the `Abstract-University-Windows-Installer` artifact. The installer is unsigned; Windows SmartScreen may warn. The package includes the local HTML app, courses, PDFs, slides, cards and documentation. The core lessons are local; optional links to external references require internet access. Test installation and launch on a disconnected Windows machine before treating offline operation as fully verified.
 
 ## Security
 
