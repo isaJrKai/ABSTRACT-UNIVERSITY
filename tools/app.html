@@ -24,8 +24,12 @@ const cards=(c,l)=>l.cards.map(x=>({id:key(c,l)+'/'+x[0],q:x[0],a:x[1],t:l.title
 const all=()=>D.flatMap(c=>c.lessons.flatMap(l=>cards(c,l)));
 const due=()=>all().filter(x=>S.box[x.id]&&S.box[x.id][1]<=Date.now());
 function page(){m.replaceChildren();scrollTo(0,0)}
+function exportProgress(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),progress:S},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='abstract-university-progress.json';a.click();URL.revokeObjectURL(url)}
+function importProgress(file){const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);const p=x.progress;if(!p||typeof p!=='object'||!p.done||!p.note||!p.box)throw Error('Invalid backup');S={done:{...S.done,...p.done},note:{...S.note,...p.note},box:{...S.box,...p.box}};save();home();alert('Progress imported. Existing entries were preserved unless the backup had the same key.')}catch(e){alert('Could not import this backup: '+e.message)}};reader.readAsText(file)}
 function home(){page();add(el('h1','Abstract University'),el('small','Read, explain aloud, solve, then check. Finished lessons send their cards to review after 1, 3, 7 and 21 days.'),el('p',''));
  const d=due();add(btn(d.length?`Review ${d.length} due cards`:'No cards due',()=>run(d),'row yes'));
+ add(btn('Export my progress',exportProgress,'row'));
+ const pick=el('input');pick.type='file';pick.accept='application/json';pick.onchange=()=>{if(pick.files[0])importProgress(pick.files[0])};add(pick);
  const next=D.flatMap(c=>c.lessons.map(l=>[c,l])).find(x=>!S.done[key(...x)]);
  if(next)add(btn('Next lesson: '+next[1].title,()=>lesson(...next),'row'));
  add(btn('Exam: 8 random problems',exam,'row'),el('h2','Courses'));
