@@ -200,7 +200,7 @@ def slides(path, chosen):
                     p.text = strip(t); p.font.size = Pt(size); p.font.bold = bold; p.space_after = Pt(10)
                     p.font.color.rgb = RGBColor(*color)
             box(.5, 1, [L['title']], 32, True)
-            box(1.6, .9, [L['tag']], 18, False, (31, 111, 92))
+            box(1.6, .9, [L['tag']], 18, False, (37, 79, 135))
             box(2.8, 4.2, ['•  ' + k for k in L['key']], 22)
     pr.save(path)
 
@@ -213,4 +213,10 @@ for name, title, chosen in [
     if chosen:
         pdf(f'pdf/{name}.pdf', title, chosen)
         slides(f'slides/{name}.pptx', chosen)
+
+# The requested thinking-tools volume is built from the structured C1/C2 source,
+# separately from the five foundational courses above.
+thinking = thinking_course()
+pdf('pdf/4_Thinking_Tools.pdf', 'Thinking Tools: Mind, Knowledge and Machines', [thinking])
+slides('slides/4_Thinking_Tools.pptx', [thinking])
 print({c['file']: len(c['lessons']) for c in everything})
