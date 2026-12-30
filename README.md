@@ -34,6 +34,6 @@ Treat claims about live products as versioned engineering facts, not timeless de
 
 Warrantline lessons distinguish a worker's claim from independently reproduced evidence. Never use the university to publish credentials, secrets, API keys or personal access tokens.
 
-## Scope note
+## Windows desktop installer
 
-This repository provides a browser-based offline app. It is not currently a signed Windows `.exe` installer. A native installer would need a separate packaging and release pipeline; do not mistake opening `index.html` for installing a native executable.
+A Windows x64 NSIS installer is built from the same offline app by GitHub Actions. Open the [Windows packaging workflow](https://github.com/isaJrKai/ABSTRACT-UNIVERSITY/actions/workflows/windows-app.yml), select the latest successful run, and download the `Abstract-University-Windows-Installer` artifact. The installer is currently unsigned, so Windows may show a SmartScreen warning. The core lessons work without internet after installation; optional external reading links need a connection. The Actions artifact is retained for 30 days, while the source and rebuild workflow remain in this repository.
