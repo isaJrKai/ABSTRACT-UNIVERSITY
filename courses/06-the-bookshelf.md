@@ -338,3 +338,275 @@ Optimising the wrong objective perfectly.
 
 ### Further study
 - Stephen Boyd and Lieven Vandenberghe, *Convex Optimization* (free online).
+
+## Thinking in Systems — Donella H. Meadows
+> Learn to see feedback, delays, stocks and flows instead of blaming isolated events.
+
+### The idea
+A system is a set of connected elements organised to achieve something. Its behaviour comes not only from its parts but from the relationships, information flows and purpose that connect them. A **stock** is an accumulation (inventory, cash, population); a **flow** changes a stock (sales, spending, births). Feedback loops change future behaviour. Reinforcing loops amplify change; balancing loops resist it.
+
+Meadows' practical lesson is to look for structure before blaming people. Delays make systems surprising: a corrective action may take effect after the decision-maker has already overcorrected. Leverage points differ in strength: changing a parameter is usually weaker than changing information flows, rules, goals or paradigms.
+
+### Examples
+1. A shop keeps running out of a fast-selling product. Increasing reorder quantity may help, but the deeper cause could be delayed stock visibility or a supplier lead-time assumption.
+2. A road widening reduces congestion briefly, then attracts more trips. The feedback between capacity and demand can recreate the original problem.
+3. A platform rewards sellers for frequent posting. More posts increase visibility, which rewards more posting, potentially overwhelming buyers and reducing trust.
+
+### Where people go wrong
+Drawing arrows without naming the stock, flow, delay or causal mechanism. A causal loop diagram is a hypothesis, not proof. Check it against observations.
+
+### Your task
+Draw a system map for one Mudaala process: merchant onboarding, product discovery or fulfilment. Identify at least two stocks, three flows, one reinforcing loop, one balancing loop and one delay. Propose a leverage point and a measurable test.
+
+### Problems
+**Q1.** A warehouse has 400 units, receives 50 per week and ships 35 per week. What is the weekly net change?
+**A1.** The stock increases by 15 units per week.
+**Q2.** Why can increasing an order quantity make inventory less stable when feedback is delayed?
+**A2.** Replenishment arrives after demand and current orders have changed; repeated overreaction can create oscillation.
+**Q3.** Give an example of a parameter change and a rules-of-the-system change.
+**A3.** Parameter: raise a reorder threshold. Rules: change who sees stock data and when replenishment decisions are triggered.
+
+### Key points
+- Stocks accumulate; flows change stocks.
+- Feedback explains self-reinforcing and self-correcting behaviour.
+- Delays create oscillation and overcorrection.
+- Changing system goals or rules can be more powerful than changing a number.
+
+### Flashcards
+- What is a stock? :: An accumulation measured at a point in time.
+- What is a flow? :: A rate that increases or decreases a stock.
+- Reinforcing feedback? :: A loop that amplifies an initial change.
+- Balancing feedback? :: A loop that counteracts change.
+
+### Further study
+- Donella H. Meadows, *Thinking in Systems: A Primer* (2008).
+- Jay W. Forrester, *Industrial Dynamics* (1961).
+- Lab: draw a stock-and-flow model and compare its prediction with a week of actual observations.
+
+## Designing Data-Intensive Applications — Martin Kleppmann
+> Understand the trade-offs behind reliable data systems.
+
+### The idea
+Kleppmann organises data systems around **reliability, scalability and maintainability**. Reliability means continuing to work correctly despite faults; scalability means coping with growth; maintainability means future engineers can understand and change the system.
+
+A database is not merely a place to store rows. Data models, indexes, encoding, replication, partitioning, transactions and stream processing all shape the guarantees an application can provide. Replication improves availability and read capacity but introduces lag and consistency questions. Partitioning distributes load but makes cross-partition work harder.
+
+The book's most useful habit is to ask what guarantee a feature actually needs. A payment record, stock decrement and order event have different correctness requirements from a product view counter. Transactions, idempotency, constraints and logs are tools with specific boundaries, not magic words.
+
+### Examples
+1. A merchant taps “accept order” twice after a slow network response. An idempotency key ensures the retry does not create a second acceptance.
+2. Two buyers try to buy the last unit. A transaction and appropriate row-level locking prevent both from successfully decrementing stock below zero.
+3. A search index is temporarily behind the database. The product exists, but search does not show it yet; the system needs an explicit freshness expectation and repair path.
+
+### Where people go wrong
+Treating eventual consistency as either always harmless or always unacceptable. Decide which stale reads are tolerable, how long they may last, and what happens when they do not converge.
+
+### Your task
+Choose one Mudaala workflow. Draw the write path, read path, database constraints, retry behaviour and failure recovery. State the consistency guarantee the buyer and seller should observe.
+
+### Problems
+**Q1.** What is the difference between replication and partitioning?
+**A1.** Replication keeps copies of data on multiple nodes; partitioning splits data across nodes or ranges.
+**Q2.** Why is an idempotency key not enough if the same key can be reused with different request contents?
+**A2.** The system could silently treat a different operation as a replay; bind the key to a request fingerprint and reject mismatches.
+**Q3.** Name one operation that can tolerate eventual consistency and one that should not.
+**A3.** A view counter may tolerate delay; a last-unit stock reservation needs a strong concurrency guarantee.
+
+### Key points
+- Reliability, scalability and maintainability are distinct goals.
+- Replication copies data; partitioning splits data.
+- Transactions and constraints protect invariants.
+- Retries require idempotent operations and clear conflict handling.
+
+### Flashcards
+- What is replication? :: Keeping copies of data on multiple nodes.
+- What is partitioning? :: Splitting a dataset across nodes or ranges.
+- What is an invariant? :: A condition that must remain true.
+- Why fingerprint an idempotent request? :: To reject reuse of a key for different input.
+
+### Further study
+- Martin Kleppmann, *Designing Data-Intensive Applications* (2017).
+- Read the official PostgreSQL documentation on transactions, isolation and indexes.
+- Lab: simulate two concurrent attempts to sell the last stock item and explain the result.
+
+## Reinforcement Learning: An Introduction — Sutton and Barto
+> Study how agents learn behaviour through interaction and delayed reward.
+
+### The idea
+Reinforcement learning (RL) studies an agent interacting with an environment. At each step the agent observes a state, chooses an action, receives a reward and moves to a new state. The objective is to learn a policy that maximises expected cumulative reward, not merely the next reward.
+
+A Markov decision process describes states, actions, transition probabilities, rewards and a discount factor. The value of a state estimates future return. The action-value function estimates the return from taking an action in a state and then following a policy. Exploration gathers information; exploitation uses what is already known.
+
+RL is not the same as ordinary supervised learning. The agent's actions influence what data it sees, rewards can be delayed, and exploration can impose real costs. A reward function is a design choice and can be gamed or misaligned with the real objective.
+
+### Examples
+1. A robot learns to navigate a room. A reward for reaching the destination is useful, but a reward that ignores collisions may produce unsafe shortcuts.
+2. A recommendation system tests ranking choices. More clicks are not necessarily better if they reduce buyer satisfaction or seller fairness.
+3. A learner chooses which practice problem to attempt. Immediate ease may feel rewarding, while difficult retrieval practice improves long-term mastery.
+
+### Where people go wrong
+Calling every adaptive ranking algorithm reinforcement learning. A weighted score or supervised predictor is not RL unless the agent learns from action-dependent interaction and reward in the relevant sense.
+
+### Your task
+Specify a small decision problem: define state, actions, reward, transition and terminal condition. Then identify a reward-hacking strategy and a safety constraint. Do not deploy an online learner on real users without a controlled evaluation and rollback plan.
+
+### Problems
+**Q1.** What is the difference between a policy and a value function?
+**A1.** A policy chooses actions; a value function estimates expected return from a state or state-action pair.
+**Q2.** Why might a click-maximising reward harm a marketplace?
+**A2.** It may promote sensational or misleading listings, reduce buyer trust, and concentrate exposure among already popular sellers.
+**Q3.** What is the exploration–exploitation trade-off?
+**A3.** The agent must balance trying uncertain actions to learn against choosing actions already believed to work.
+
+### Key points
+- An agent learns by interacting with an environment.
+- A policy maps states to actions.
+- Value estimates expected future return.
+- Reward design and exploration require care.
+
+### Flashcards
+- What is a policy? :: A rule for choosing actions from states.
+- What is a reward? :: A scalar feedback signal from the environment.
+- Exploration? :: Trying actions to gain information.
+- Exploitation? :: Choosing actions based on current knowledge.
+
+### Further study
+- Richard S. Sutton and Andrew G. Barto, *Reinforcement Learning: An Introduction*, 2nd edition (2018), freely available from the authors.
+- David Silver, UCL Reinforcement Learning lectures (YouTube).
+- Lab: implement a tiny tabular grid-world and compare exploration strategies.
+
+## The Mom Test — Rob Fitzpatrick
+> Ask about real behaviour, not whether people like your idea.
+
+### The idea
+The Mom Test is a practical method for customer conversations. People are kind, want to encourage you and often cannot predict their future behaviour. Asking “Would you use this?” invites politeness and fantasy. Ask about specific past behaviour, current workarounds, frequency, cost and consequences instead.
+
+A useful conversation is about the customer's life, not your pitch. Ask open questions, avoid leading them, and do not reveal the answer you hope to hear. Strong evidence includes time, money or effort already spent solving the problem. Compliments and hypothetical promises are weak evidence.
+
+### Examples
+1. Weak: “Would you use Mudaala to find customers?” Stronger: “Tell me about the last customer who found you online. How did they find you, and what did it cost?”
+2. Weak: “Would delivery tracking help?” Stronger: “Tell me about the last delivery that went wrong. What happened, who called whom, and how was it resolved?”
+3. Weak: “Would you pay for this?” Stronger: “What do you currently pay for customer acquisition, and when did you last pay it?”
+
+### Where people go wrong
+Treating enthusiasm as demand. A person saying “great idea” has not committed money, time, access or a next step. Do not pitch so early that the customer starts reviewing your idea instead of describing their problem.
+
+### Your task
+Interview three merchants. Do not show a prototype during the first part. Ask about their last three sales, how customers found them, how they manage stock and delivery, and the most recent customer-care failure. Record exact behaviours and quotes, then write what you learned that surprised you.
+
+### Problems
+**Q1.** Why is “Would you use this?” weak evidence?
+**A1.** It asks for a prediction and invites politeness; it does not establish a real problem or behaviour.
+**Q2.** What is stronger: a compliment or a customer showing you their current workaround? Why?
+**A2.** The workaround: it is observable evidence that the problem already costs effort, time or money.
+**Q3.** Rewrite “Would you pay UGX 10,000 for this?” as a behaviour-based question.
+**A3.** “What have you paid to solve this problem in the last three months? Tell me about the most recent time.”
+
+### Key points
+- Ask about the past, not imagined futures.
+- Avoid pitching and leading questions.
+- Look for costly workarounds and existing commitments.
+- Compliments are not traction.
+
+### Flashcards
+- What is the Mom Test? :: Ask about the person's life so they can tell the truth even if your idea is bad.
+- Strong evidence? :: Specific past behaviour and costly workarounds.
+- Weak evidence? :: Compliments and hypothetical intentions.
+- What should you avoid? :: Leading questions and premature pitching.
+
+### Further study
+- Rob Fitzpatrick, *The Mom Test* (2013).
+- Steve Blank, *The Four Steps to the Epiphany*.
+- Lab: conduct three interviews and code observations separately from interpretations.
+
+## High Output Management — Andrew S. Grove
+> Manage a system by improving the output of the team, not by staying busy.
+
+### The idea
+Grove treats management as a process that increases the output of a team. A manager's leverage comes from activities that improve several people's work: training, clear decisions, useful information, good meetings and removing bottlenecks.
+
+A manager should identify the limiting step in a workflow, define indicators, and use regular one-to-ones to surface problems early. Meetings are tools: a process-oriented meeting maintains an operating rhythm; a mission-oriented meeting resolves a specific issue. The meeting should end with decisions, owners and deadlines.
+
+Output is not the same as visible activity. Measuring individual busyness can encourage local optimisation while the whole system slows down. The correct metric is connected to the team's purpose and should be paired with qualitative judgement.
+
+### Examples
+1. A merchant onboarding team celebrates the number of calls made, but few shops finish setup. Measure completed, usable shops and investigate the step where people drop out.
+2. A weekly engineering meeting has no decisions. Replace status narration with a short dashboard and spend the meeting resolving the highest-impact blockers.
+3. A founder answers every support question personally. Training and a documented escalation path may increase the output of the entire team.
+
+### Where people go wrong
+Confusing OKRs or metrics with management itself. Metrics are instruments; they can be gamed, lag reality or reward the wrong output.
+
+### Your task
+Map one workflow from start to finish. Identify its bottleneck, one leading indicator, one outcome measure and one quality guardrail. Propose a weekly review meeting with a decision log and accountable owners.
+
+### Problems
+**Q1.** What is managerial leverage?
+**A1.** An action that improves the output of multiple people or the team.
+**Q2.** Why can activity metrics be misleading?
+**A2.** They can reward visible busyness without improving the actual outcome or quality.
+**Q3.** What must a useful meeting produce?
+**A3.** A clear decision, accountable owner and deadline, or a deliberate decision not to act.
+
+### Key points
+- Management output is team output.
+- Training and information can multiply leverage.
+- Find bottlenecks and measure outcomes.
+- Meetings need a clear purpose and decisions.
+
+### Flashcards
+- Managerial leverage? :: An action that improves the output of multiple people or the team.
+- Bottleneck? :: The constraint limiting total system throughput.
+- Leading indicator? :: A measure that signals future outcomes.
+- What should a meeting end with? :: Decisions, owners and deadlines.
+
+### Further study
+- Andrew S. Grove, *High Output Management* (1983).
+- Eliyahu M. Goldratt, *The Goal* (1984).
+- Lab: redesign one recurring meeting and compare decisions and follow-through after four weeks.
+
+## Zero to One — Peter Thiel with Blake Masters
+> Build something meaningfully different, then test whether the advantage is real.
+
+### The idea
+Thiel distinguishes horizontal progress (copying and scaling what already works) from vertical progress (creating something new). “Zero to one” is a provocative frame for innovation, not a literal formula. The book argues that a startup should create distinctive value and develop a durable advantage rather than compete only on price.
+
+Its discussion of monopoly is best read critically: a successful company may have differentiation, network effects, scale economies or brand, but market power can also harm customers and invite regulation. The useful question is not “How can we dominate?” but “What value do we create that customers cannot easily get elsewhere, and how will we prove it?”
+
+The book also stresses distribution, timing, team, secrets and the importance of a concrete plan. These claims are hypotheses to examine, not universal laws. A grand vision without customer evidence is still speculation.
+
+### Examples
+1. A local catalogue that merely copies a generic marketplace may compete on price. A system that helps informal merchants manage orders, trust and fulfilment could solve a more specific coordination problem.
+2. A network effect exists only if additional participants make the service more useful to others. More listings that are stale or untrusted can instead reduce value.
+3. A niche product can be a useful starting market, but expansion should follow evidence that the core workflow works reliably.
+
+### Where people go wrong
+Using “monopoly” as permission to ignore customers or competitors. Durable advantage should be grounded in customer value, defensibility and fair conduct—not wishful market-share claims.
+
+### Your task
+Write a one-page thesis for a Mudaala or Warrantline product: the specific user, painful problem, current workaround, unique mechanism, evidence of demand, likely competitors, risks and one falsifiable 90-day milestone.
+
+### Problems
+**Q1.** What is the difference between horizontal and vertical progress in the book's framing?
+**A1.** Horizontal progress copies and scales existing methods; vertical progress creates something meaningfully new.
+**Q2.** Why is a network effect not the same as having many users?
+**A2.** A network effect requires each additional participant to increase value for other participants; a large user count alone does not prove that.
+**Q3.** Name one claim in the book that should be tested rather than accepted as a law.
+**A3.** That a startup must seek monopoly-like advantage; test customer value, competition, regulation and defensibility in the actual market.
+
+### Key points
+- Differentiation is not the same as a slogan.
+- Distribution and customer evidence matter.
+- Network effects require value to rise with participation.
+- Treat business frameworks as hypotheses to test.
+
+### Flashcards
+- Horizontal progress? :: Copying and scaling existing methods.
+- Vertical progress? :: Creating something meaningfully new.
+- Network effect? :: Participation increases value for other participants.
+- What makes a moat real? :: A durable advantage grounded in value and difficult-to-copy capabilities.
+
+### Further study
+- Peter Thiel with Blake Masters, *Zero to One* (2014).
+- Rob Fitzpatrick, *The Mom Test* (2013), to test customer claims.
+- Lab: interview customers and test one specific differentiation claim.
