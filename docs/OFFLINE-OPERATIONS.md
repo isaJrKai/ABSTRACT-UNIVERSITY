@@ -12,7 +12,7 @@ Lesson completion, personal notes and spaced-repetition scheduling are stored in
 
 - Do not clear browser site data before exporting or backing up your progress.
 - Keep personal notes private; do not commit them to a public repository.
-- Before moving computers, use the app's backup/export feature if available. If no export control is present in the current build, use the browser developer tools only if you understand the local-storage data format, or add a dedicated export/import feature before relying on the app for long-term records.
+- Before moving computers, select **Export my progress** in the app and keep the downloaded JSON backup somewhere safe. On the new browser, use the file picker on the home screen to import it. Import merges entries by key; still keep an untouched copy of the original backup.
 - Keep a separate copy of important handwritten exam work and lab evidence.
 
 ## Rebuilding
