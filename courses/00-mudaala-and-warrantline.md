@@ -4,7 +4,7 @@
 > A digital shopfront for small Ugandan shops: be found, then be contacted.
 
 ### The idea
-Mudaala gives a shop a profile and a public catalogue. A buyer finds a product and contacts the owner by phone or WhatsApp. The README is explicit that it is **not a checkout marketplace**: no in-app payment, escrow or delivery dispatch.
+Mudaala is evolving from a discovery-and-contact catalogue into coordinated commerce. The target transaction lifecycle includes in-app order creation, seller acceptance or rejection, payment integration, coordinated fulfilment by independent delivery partners, delivery status, reconciliation, customer care, and returns or refunds. Merchants retain their stock; Mudaala coordinates the transaction and accountability. Treat each capability as implemented only when its production route, user interface, data model, provider integration and regression test can be inspected. A schema or design note alone is not proof of a working feature.
 
 One page view travels through five layers. The **phone browser** asks mudaala.store. A **Cloudflare Worker** runs the app (a **Next.js** app adapted for Workers by **OpenNext**). The app queries **PostgreSQL** hosted on **Supabase**, through **Hyperdrive** (Cloudflare’s connection pooler) and **Prisma** (which turns TypeScript into database queries). Photos come from **Supabase Storage**.
 
