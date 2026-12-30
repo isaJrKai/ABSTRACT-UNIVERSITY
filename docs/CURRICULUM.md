@@ -17,7 +17,7 @@ This is a personal university, not a pile of summaries. The goal is to develop t
 | 6 | The bookshelf | Read primary works and connect them to the course concepts |
 | 7 | Thinking tools | Practise cognitive, epistemic, AI, systems and political reasoning |
 
-The thinking-tools course is structured in four parts: how the mind takes shortcuts; how we know and how knowing changes; machines and systems; and power and politics in *Dune*.
+The thinking-tools course is structured in four parts: how the mind takes shortcuts; how we know and how knowing changes; machines and systems; and power and politics in *Dune*. The bookshelf now also includes applied study guides for *Thinking in Systems*, *Designing Data-Intensive Applications*, *Reinforcement Learning: An Introduction*, *The Mom Test*, *High Output Management* and *Zero to One*.
 
 ## Central concept checklist
 
