@@ -200,3 +200,27 @@ Register?,A tiny fast store inside the processor.,The_bookshelf
 8 bits hold?,256 values.,The_bookshelf
 “Programming” here?,Planning or optimisation.,The_bookshelf
 Parts of a problem?,"Variables, objective, constraints.",The_bookshelf
+What is a stock?,An accumulation measured at a point in time.,The_bookshelf
+What is a flow?,A rate that increases or decreases a stock.,The_bookshelf
+Reinforcing feedback?,A loop that amplifies an initial change.,The_bookshelf
+Balancing feedback?,A loop that counteracts change.,The_bookshelf
+What is replication?,Keeping copies of data on multiple nodes.,The_bookshelf
+What is partitioning?,Splitting a dataset across nodes or ranges.,The_bookshelf
+What is an invariant?,A condition that must remain true.,The_bookshelf
+Why fingerprint an idempotent request?,To reject reuse of a key for different input.,The_bookshelf
+What is a policy?,A rule for choosing actions from states.,The_bookshelf
+What is a reward?,A scalar feedback signal from the environment.,The_bookshelf
+Exploration?,Trying actions to gain information.,The_bookshelf
+Exploitation?,Choosing actions based on current knowledge.,The_bookshelf
+What is the Mom Test?,Ask about the person's life so they can tell the truth even if your idea is bad.,The_bookshelf
+Strong evidence?,Specific past behaviour and costly workarounds.,The_bookshelf
+Weak evidence?,Compliments and hypothetical intentions.,The_bookshelf
+What should you avoid?,Leading questions and premature pitching.,The_bookshelf
+Managerial leverage?,An action that improves the output of multiple people or the team.,The_bookshelf
+Bottleneck?,The constraint limiting total system throughput.,The_bookshelf
+Leading indicator?,A measure that signals future outcomes.,The_bookshelf
+What should a meeting end with?,"Decisions, owners and deadlines.",The_bookshelf
+Horizontal progress?,Copying and scaling existing methods.,The_bookshelf
+Vertical progress?,Creating something meaningfully new.,The_bookshelf
+Network effect?,Participation increases value for other participants.,The_bookshelf
+What makes a moat real?,A durable advantage grounded in value and difficult-to-copy capabilities.,The_bookshelf
