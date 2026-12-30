@@ -1,0 +1,64 @@
+name: Package Windows offline university
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "electron/**"
+      - "package.json"
+      - "package-lock.json"
+      - "courses/**"
+      - "pdf/**"
+      - "slides/**"
+      - "cards/**"
+      - "docs/**"
+      - ".github/workflows/windows-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: abstract-university-windows
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate and install locked dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Commit dependency lockfile
+        shell: bash
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Lockfile is current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "Lock Windows app packaging dependencies"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abstract-University-Windows-Installer
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 30
