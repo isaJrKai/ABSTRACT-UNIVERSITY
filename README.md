@@ -1,20 +1,13 @@
-# Study library
+# Abstract University
 
-- study-app.html: flashcard app (open in any browser)
-- pdf/Thinking_Tools_Study_Notes.pdf: the 16 thinking concepts
-- topics/01-logic-and-reasoning.md: 6 topics, finished
-- source/: scripts and earlier content
+A personal offline university. Download the repo (Code → Download ZIP), unzip, open **index.html**.
 
-## Still to write
-Topics: Empirical evidence, Egocentric predicament, Ontological reductionism, Qualia, Hard problem of consciousness,
-Terminal lucidity, Construal level theory, Stoicism vs Epicureanism, Omphalos hypothesis, Chronocentric illusion,
-Doomsday argument, Fractal holographic universe, Lorentz factor, Brachistochrone, Collatz conjecture,
-Belphegor's prime, Geometric abstraction, Neoplasticism, Tensegrity sculpture.
+- courses/: notes, examples, problems, summaries (start with 00, Mudaala and Warrantline)
+- pdf/: printable volumes, with answers and cut-out flashcards
+- slides/: one slide per lesson
+- cards/flashcards.csv: import into Anki
+- tools/build.py: rebuilds everything from the notes
 
-Books: Nevanlinna, Space, Time and Relativity; Melton (ed.), Encyclopedia of Occultism & Parapsychology;
-Royle, The Flying Mathematicians of World War I; Monkhouse & Wilkinson, Maps and Diagrams; Bassett, Anti-Computing;
-Isaacs, The Survival of God in the Scientific Age; Ashby, An Introduction to Cybernetics; Processed World (magazine);
-Foster, Computer Architecture; Karmanov, Mathematical Programming.
-Note: "A Practical Guide to Walking Through Walls" is an artwork by KARBORN, not a book.
-
-Outputs still to make: topics PDF, bookshelf PDF, slides, printable cards.
+## How to study
+One lesson a day. Read, close it, explain it aloud, solve the problems, then check. Review due cards first each day.
+On Saturdays take an exam. Redo one Mudaala or Warrantline lab each week with the real code open.

@@ -1,0 +1,104 @@
+What does Mudaala not do?,"Checkout, payments, escrow, delivery dispatch, in-app chat.",Your_own_systems:_Mudaala_and_Warrantline
+What runs the app?,A Cloudflare Worker (Next.js through OpenNext).,Your_own_systems:_Mudaala_and_Warrantline
+Where is data kept?,PostgreSQL on Supabase.,Your_own_systems:_Mudaala_and_Warrantline
+What is Prisma?,The layer that turns code into database queries.,Your_own_systems:_Mudaala_and_Warrantline
+What opens a conversation?,An Enquiry.,Your_own_systems:_Mudaala_and_Warrantline
+What is a SaleConfirmation?,The buyer independently confirming a recorded sale.,Your_own_systems:_Mudaala_and_Warrantline
+What records a stock change?,StockMovement.,Your_own_systems:_Mudaala_and_Warrantline
+Listing types?,Offer or request.,Your_own_systems:_Mudaala_and_Warrantline
+Two things checked for a replay?,Idempotency key and request fingerprint.,Your_own_systems:_Mudaala_and_Warrantline
+What does FOR UPDATE do?,Locks the rows until the transaction ends.,Your_own_systems:_Mudaala_and_Warrantline
+What is P2002 here?,"A unique-constraint violation, used to catch racing duplicates.",Your_own_systems:_Mudaala_and_Warrantline
+Deadlock?,Two processes each waiting on what the other holds.,Your_own_systems:_Mudaala_and_Warrantline
+Five parts?,"Relevance, freshness, engagement, locality, exposure balance.",Your_own_systems:_Mudaala_and_Warrantline
+Why logarithms?,Each extra click counts less.,Your_own_systems:_Mudaala_and_Warrantline
+Why group by seller?,So one shop cannot dominate.,Your_own_systems:_Mudaala_and_Warrantline
+Same-area bonus?,9.,Your_own_systems:_Mudaala_and_Warrantline
+What is a state machine?,Named states plus the allowed moves between them.,Your_own_systems:_Mudaala_and_Warrantline
+Password hashing used?,scrypt.,Your_own_systems:_Mudaala_and_Warrantline
+What does httpOnly do?,Page scripts cannot read the cookie.,Your_own_systems:_Mudaala_and_Warrantline
+Designed vs working?,"Working is proven by a route, a screen and a test.",Your_own_systems:_Mudaala_and_Warrantline
+Warrantline’s central rule?,Reports are claims; checks decide truth.,Your_own_systems:_Mudaala_and_Warrantline
+What is a packet?,The compiled task brief for a worker.,Your_own_systems:_Mudaala_and_Warrantline
+What does ready do?,Locks the task and records the base commit.,Your_own_systems:_Mudaala_and_Warrantline
+Does it merge code?,No.,Your_own_systems:_Mudaala_and_Warrantline
+Which check stops scope creep?,diff_scope.,Your_own_systems:_Mudaala_and_Warrantline
+Which catches leaked keys?,no_secrets.,Your_own_systems:_Mudaala_and_Warrantline
+Strongest kind of check?,One that tests behaviour.,Your_own_systems:_Mudaala_and_Warrantline
+Where does verify run?,In a separate git worktree.,Your_own_systems:_Mudaala_and_Warrantline
+Where is the ledger?,project-memory/ledger.jsonl.,Your_own_systems:_Mudaala_and_Warrantline
+What does a hash chain detect?,Altered history.,Your_own_systems:_Mudaala_and_Warrantline
+What checks integrity?,wrrntline doctor.,Your_own_systems:_Mudaala_and_Warrantline
+When is a claim stale?,When its anchor files change.,Your_own_systems:_Mudaala_and_Warrantline
+What separates a bias from random error?,A bias tilts consistently in one direction; random error scatters.,Thinking_tools
+What did the rigged wheel show?,Anchoring: even a random number pulls estimates toward it.,Thinking_tools
+What is a better fix than willpower?,"Change the process: pre-mortems, checklists, outside view, considering the opposite.",Thinking_tools
+Heuristic vs bias: what is the difference?,The heuristic is the shortcut; the bias is the systematic error it can produce.,Thinking_tools
+Name Kahneman and Tversky’s three classic heuristics.,"Availability, representativeness, anchoring and adjustment.",Thinking_tools
+When does Gigerenzer say simple rules shine?,"When they fit the environment, especially with limited or noisy information.",Thinking_tools
+Name the three places confirmation bias shows up.,"Search, interpretation, memory.",Thinking_tools
+Why was 8-10-12 a weak test?,"Both the guessed rule and the true rule predicted “yes”, so it could not separate them.",Thinking_tools
+What is the best single question against it?,What would I expect to see if I were wrong?,Thinking_tools
+Give two reasons a true story can mislead.,"No comparison group; selective retelling (also: other causes, chance).",Thinking_tools
+What two questions should you ask?,Out of how many? Compared with what?,Thinking_tools
+When do anecdotes pull hardest?,"When the issue is emotional: personal, health-related or threatening.",Thinking_tools
+What is a reference point?,The baseline against which an outcome feels like a gain or a loss.,Thinking_tools
+Roughly how large is loss aversion?,"About 2 on average, but it varies with context.",Thinking_tools
+What is the endowment effect?,Valuing something more simply because you own it.,Thinking_tools
+What does the IAT measure?,"Speed of pairing concepts, as a sign of the strength of association.",Thinking_tools
+Should one IAT score label a person?,No: it predicts individual behaviour weakly and varies between sittings.,Thinking_tools
+What works better than good intentions?,"Changing procedures: blinding, preset criteria, structured interviews.",Thinking_tools
+What are the four ways to reduce dissonance?,"Change behaviour, change belief, add justification, reduce importance.",Thinking_tools
+Why did the $1 group change more?,"Too little external reason to justify the lie, so attitude moved to fit it.",Thinking_tools
+How does it differ from confirmation bias?,Dissonance is the discomfort and drive; confirmation bias is one tool for soothing it.,Thinking_tools
+What is the “double burden”?,Lacking skill produces errors and also hides them from you.,Thinking_tools
+Do top performers overrate themselves?,In the study they tended to slightly underrate their rank.,Thinking_tools
+Name one critique.,Regression to the mean and the better-than-average effect can create a similar pattern.,Thinking_tools
+What did Gettier show?,"Justified true belief can still be true by luck, so it may not be enough for knowledge.",Thinking_tools
+Epistemic vs aleatory uncertainty?,"Epistemic: lack of information, reducible. Aleatory: natural randomness, not reducible.",Thinking_tools
+What is testimonial injustice?,Giving someone less credibility than deserved because of prejudice.,Thinking_tools
+Name the three steps of regulation.,"Plan, monitor, evaluate.",Thinking_tools
+Why is re-reading deceptive?,Familiarity feels like mastery (fluency illusion).,Thinking_tools
+What exposes shallow understanding fast?,Trying to explain it step by step without notes.,Thinking_tools
+"Put these in order: crisis, normal science, revolution, anomaly.","Normal science, anomaly, crisis, revolution.",Thinking_tools
+What is incommensurability?,"Rival paradigms use different concepts and standards, so they are hard to compare directly.",Thinking_tools
+Why didn’t evidence alone win quickly for Wegener?,"No convincing mechanism yet, and an established framework with its own explanations.",Thinking_tools
+Name van Gennep’s three stages.,"Separation, transition (liminal), incorporation.",Thinking_tools
+What is communitas?,"The close, levelled fellowship among people sharing a liminal stage.",Thinking_tools
+Why can the liminal stage be creative?,"Usual roles and rules are suspended, so new ones can be tried.",Thinking_tools
+How does machine learning differ from rule-based programming?,It learns patterns from data rather than following only rules people wrote.,Thinking_tools
+What is an LLM trained to do at its core?,Predict the next token (piece of text).,Thinking_tools
+Why do hallucinations happen?,Producing plausible text is not the same as checking truth.,Thinking_tools
+What does a weight control?,"How strongly, and in which direction, an input affects the output.",Thinking_tools
+What is the loss?,A number measuring how wrong the model is.,Thinking_tools
+What is fine-tuning?,"Further training an existing model on new data, changing or adding to its weights.",Thinking_tools
+Is “add 1 item to cart” idempotent?,No. Each repeat changes the result.,Thinking_tools
+"Who creates the idempotency key, and when?","The client, once per intended action, reused on retries.",Thinking_tools
+Why a unique constraint?,So that two requests arriving together cannot both act.,Thinking_tools
+Name three of their levers.,"Any three of information, relationships, belief, self-mastery, long time horizon.",Thinking_tools
+What broke the breeding plan?,Jessica chose to bear a son.,Thinking_tools
+What does the Missionaria Protectiva do?,Seeds legends on worlds so sisters can later use them for protection.,Thinking_tools
+What is the middle term?,The term in both premises but not in the conclusion.,Logic_and_reasoning
+Valid vs sound?,Valid: conclusion follows from form. Sound: valid with true premises.,Logic_and_reasoning
+What is an enthymeme?,An argument with a premise left unstated.,Logic_and_reasoning
+"Name the fallacy: all A are M, all B are M, so all A are B.",Undistributed middle.,Logic_and_reasoning
+Affirming the consequent?,If P then Q; Q; therefore P. Invalid.,Logic_and_reasoning
+Modus tollens?,If P then Q; not Q; therefore not P. Valid.,Logic_and_reasoning
+Is circular reasoning valid?,"Technically yes, but it proves nothing new.",Logic_and_reasoning
+What is the fallacy fallacy?,Concluding something is false only because one argument for it was bad.,Logic_and_reasoning
+Equivocation in one line?,An argument that depends on a word changing meaning.,Logic_and_reasoning
+Older formal name?,Fallacy of four terms.,Logic_and_reasoning
+Best test?,Substitute the precise meaning at each use and reread.,Logic_and_reasoning
+Ambiguity vs equivocation?,Ambiguity is a property of words; equivocation is an argument exploiting it.,Logic_and_reasoning
+Amphiboly vs equivocation?,Amphiboly: ambiguous grammar. Equivocation: ambiguous word.,Logic_and_reasoning
+One cheap fix?,Repeat the noun instead of using a pronoun.,Logic_and_reasoning
+What did the Oakhurst case turn on?,A missing comma in a list.,Logic_and_reasoning
+Who finds your amphiboly best?,Someone who does not know what you meant.,Logic_and_reasoning
+What does “sorites” mean?,Heap.,Logic_and_reasoning
+Epistemicism?,There is a sharp boundary but we cannot know where.,Logic_and_reasoning
+Fuzzy logic’s move?,Truth comes in degrees between 0 and 1.,Logic_and_reasoning
+Practical lesson?,Choose thresholds deliberately and keep a margin.,Logic_and_reasoning
+First incompleteness theorem?,"A consistent, computably axiomatised system with basic arithmetic has undecidable sentences.",Logic_and_reasoning
+Second theorem?,It cannot prove its own consistency.,Logic_and_reasoning
+What is Gödel numbering?,"Coding symbols, formulas and proofs as numbers.",Logic_and_reasoning
+"A complete, decidable arithmetic?",Presburger arithmetic (addition only).,Logic_and_reasoning
