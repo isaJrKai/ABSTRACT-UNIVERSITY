@@ -1,0 +1,48 @@
+name: Rebuild university materials
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "courses/**"
+      - "source/**"
+      - "tools/build.py"
+      - "tools/app.html"
+      - ".github/workflows/rebuild-university.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-university-main
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip reportlab python-pptx fonttools
+      - name: Rebuild app, flashcards, PDFs and slides
+        run: python tools/build.py
+      - name: Commit generated materials
+        run: |
+          if git diff --quiet; then
+            echo "Generated materials are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html cards/ pdf/ slides/
+          git commit -m "Build updated university study materials"
+          git push origin HEAD:main
