@@ -219,4 +219,17 @@ for name, title, chosen in [
 thinking = thinking_course()
 pdf('pdf/4_Thinking_Tools.pdf', 'Thinking Tools: Mind, Knowledge and Machines', [thinking])
 slides('slides/4_Thinking_Tools.pptx', [thinking])
+
+# Advanced comparative religion and spiritual-studies programme:
+# each semester receives a complete printable volume and a lecture-deck set.
+for name, title, prefix in [
+        ('5_Foundations_of_Evil_and_Evidence', 'Foundations of Evil, the Unseen and Evidence', '07-'),
+        ('6_African_Religions_and_East_Africa', 'African Religions and East African Cases', '08-'),
+        ('7_Global_Occult_Texts_and_Religious_Worlds', 'Global Occult Texts and Comparative Religious Worlds', '09-'),
+        ('8_Deception_Discernment_and_Human_Purpose', 'Deception, Discernment and Human Purpose', '10-')]:
+    chosen = by(lambda f, prefix=prefix: f.startswith(prefix))
+    if chosen:
+        pdf(f'pdf/{name}.pdf', title, chosen)
+        slides(f'slides/{name}.pptx', chosen)
+
 print({c['file']: len(c['lessons']) for c in everything})
