@@ -10,7 +10,7 @@ A personal, offline-first university for rigorous self-study. The repository is 
 4. Read a lesson, close it, explain the idea aloud, solve the problems before revealing answers, and review the flashcards.
 5. Use [docs/ASSESSMENT.md](docs/ASSESSMENT.md) for weekly exams and practical work.
 
-The app stores notes, lesson completion and review scheduling in that browser's local storage. Use the export/backup guidance in [docs/OFFLINE-OPERATIONS.md](docs/OFFLINE-OPERATIONS.md) before clearing browser data or changing computers.
+The app stores notes, lesson completion and review scheduling in that browser's local storage. Use [docs/OFFLINE-OPERATIONS.md](docs/OFFLINE-OPERATIONS.md) before clearing browser data or changing computers.
 
 ## What is included
 
@@ -22,11 +22,24 @@ The app stores notes, lesson completion and review scheduling in that browser's 
 - `slides/`: lesson slide decks.
 - `tools/build.py`: rebuilds the app, flashcards and printable course outputs from source. See the build requirements at the top of the script.
 
+## New advanced comparative-religion programme
+
+The university now includes a **48-lecture, four-semester guided programme** on evil, spiritual beings, Christian demonology, Islamic jinn, African and East African religious worlds, historical occult texts, deception, ethical discernment and human purpose.
+
+Start with [the full curriculum map](docs/CURRICULUM.md). The semester source files are:
+
+1. [Foundations of Evil, the Unseen and Evidence](courses/07-foundations-of-evil-and-evidence.md)
+2. [African Religions, Witchcraft Studies and East African Cases](courses/08-african-religions-and-east-african-cases.md)
+3. [Global Occult Texts and Comparative Religious Worlds](courses/09-global-occult-texts-and-religious-worlds.md)
+4. [Deception, Discernment, Protection and Human Purpose](courses/10-deception-discernment-and-human-purpose.md)
+
+The [research reading room](docs/EVIL-SPIRITUAL-STUDIES-READING-LIST.md) contains academic books, primary texts, manuscript notes and a documentary/lecture research protocol. The [research ethics and discernment protocol](docs/RESEARCH-ETHICS-AND-DISCERNMENT.md) separates theology, history, ethnography, psychology and empirical evidence, and establishes non-escalatory personal and family safety boundaries.
+
+The course studies religious and occult texts historically; it is not a ritual instruction manual. It does not presume that a relative has used occult practices or invite accusations. All claims about living people must be treated with care and supported by observable evidence.
+
 ## Curriculum
 
-The programme covers logic and reasoning; epistemology and evidence; cognitive bias and heuristics; metacognition and learning; artificial intelligence and model weights; systems and engineering; mathematics, physics and visual form; the bookshelf; and applied labs in Mudaala and Warrantline. The bookshelf includes focused study guides for *Thinking in Systems*, *Designing Data-Intensive Applications*, *Reinforcement Learning: An Introduction*, *The Mom Test*, *High Output Management* and *Zero to One*. The requested central concepts—including idempotency (the likely intended word behind “idiopetemcy”) and the Bene Gesserit’s political influence in *Dune*—are in the thinking-tools source.
-
-Read [the curriculum map](docs/CURRICULUM.md), [assessment standards](docs/ASSESSMENT.md), and [offline operations](docs/OFFLINE-OPERATIONS.md).
+The wider programme covers logic and reasoning; epistemology and evidence; cognitive bias and heuristics; metacognition and learning; artificial intelligence and model weights; systems and engineering; mathematics, physics and visual form; the bookshelf; and applied labs in Mudaala and Warrantline. The bookshelf includes focused study guides for *Thinking in Systems*, *Designing Data-Intensive Applications*, *Reinforcement Learning: An Introduction*, *The Mom Test*, *High Output Management* and *Zero to One*.
 
 ## Accuracy and versioning
 
