@@ -14,6 +14,8 @@ This course is designed as a twelve-week semester within a four-semester, forty-
 
 **Focus:** concepts of evil; epistemology; scripture and genre; ancient cosmologies; Second Temple Judaism; Christian demonology; Qur'anic jinn; Islamic debates; manuscripts and source criticism.
 
+**Build contract:** each `##` heading is one lesson; every lesson includes a tagline, lecture, comparative analysis, primary-source lab, assessment, key points and flashcards. The rebuild workflow converts this source into the offline app, printable volumes and review cards.
+
 **Weekly rhythm:** one lecture; one primary-source exercise; one short written response; one retrieval review. At the end of each semester, complete a 1,500–2,000-word synthesis. The final capstone is specified in Semester IV.
 
 ## 001 — What do we mean by evil?
