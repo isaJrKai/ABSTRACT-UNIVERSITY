@@ -10,7 +10,7 @@ This course is designed as a twelve-week semester within a four-semester, forty-
 
 **Required working method:** keep four columns in your notebook—(1) what a source says, (2) what the source can establish, (3) what a tradition teaches, and (4) what remains unknown. Never infer that a particular person harmed your family through occult means from coincidence, dreams, conflict, illness, or hearsay.
 
-## Course guide and lecture map
+### Course guide and lecture map
 
 **Focus:** Satan/Iblis histories; cognitive bias; moral and structural evil; coercive authority; fear and memory; witch-hunts; ethical protection; family safety; human purpose; comparative synthesis; research design; capstone.
 
